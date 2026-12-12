@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gomoku 5×5 · Equipo 06</title><link rel="stylesheet" href="estilos.css"></head><body>
+<h1>Gomoku 5×5, cuatro en línea</h1>
+<p id="estado" aria-live="polite"></p>
+<main>
+<section><div id="tablero"></div><button id="reiniciar">Reiniciar</button></section>
+<section>
+ <label>Rival <select id="agente"><option value="humano">Humano (sin IA)</option><option value="aleatorio">Aleatorio</option><option value="minimax">Minimax</option><option value="alfabeta">Alfa-beta</option></select></label>
+ <label>Tú juegas <select id="lado"><option>X</option><option>O</option></select></label>
+ <label>Profundidad <select id="prof"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="completa">Completa</option></select></label>
+ <label>Semilla <input id="semilla" type="number" value="2026"></label>
+ <label>Caso <select id="caso"></select></label>
+ <label>Cargar JSON <input id="json" type="file" accept=".json"></label>
+ <h2>Última decisión</h2><pre id="metricas">Sin decisiones todavía.</pre>
+</section></main>
+<h2>Experimentos</h2>
+<button id="comparar">Comparar posición actual</button>
+<button id="casos">Comparar todos los casos</button>
+<button id="partidas">10 partidas contra aleatorio</button>
+<button id="explorar">Explorar árbol (BFS/DLS)</button>
+<button id="csv">Descargar CSV</button>
+<div id="salida"></div>
+<script src="js/motor.js"></script><script src="js/agentes.js"></script><script src="js/posiciones.js"></script><script src="js/app.js"></script>
+</body></html>

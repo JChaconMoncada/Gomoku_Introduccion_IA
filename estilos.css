@@ -1,0 +1,11 @@
+:root{color-scheme:light dark;--a:#14666b}
+body{font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px}
+h1,h2{color:var(--a)}
+main{display:flex;flex-wrap:wrap;gap:32px}
+#tablero{display:grid;grid-template-columns:repeat(5,clamp(48px,14vw,68px));grid-auto-rows:clamp(48px,14vw,68px);gap:4px;background:var(--a);padding:4px;margin-bottom:12px}
+#tablero button{font-size:2rem;font-weight:700;border:0;background:Canvas;color:CanvasText;cursor:pointer}
+#tablero button.O{color:#d97706}
+label{display:flex;justify-content:space-between;gap:12px;margin:6px 0}
+button{padding:6px 10px}
+#salida{overflow-x:auto}
+td,th{border:1px solid #8886;padding:4px 8px}table{border-collapse:collapse;margin-top:12px}
