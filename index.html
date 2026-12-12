@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gomoku 5×5 · Equipo 06</title><link rel="stylesheet" href="estilos.css"></head><body>
+<title>Gomoku 5×5 · Equipo 06</title><link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css"><script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script></head><body>
 <h1>Gomoku 5×5, cuatro en línea</h1>
-<p id="estado" aria-live="polite"></p>
+<p id="estado" aria-live="polite">Cargando Python…</p>
 <main>
 <section><div id="tablero"></div><button id="reiniciar">Reiniciar</button></section>
 <section>
@@ -18,8 +18,8 @@
 <button id="comparar">Comparar posición actual</button>
 <button id="casos">Comparar todos los casos</button>
 <button id="partidas">10 partidas contra aleatorio</button>
-<button id="explorar">Explorar árbol (BFS/DLS)</button>
+<button id="explorar">Explorar árbol (DLS)</button>
 <button id="csv">Descargar CSV</button>
 <div id="salida"></div>
-<script src="js/motor.js"></script><script src="js/agentes.js"></script><script src="js/posiciones.js"></script><script src="js/app.js"></script>
+<script type="py" src="app.py" config="pyscript.toml"></script>
 </body></html>
