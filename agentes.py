@@ -75,20 +75,40 @@ def explorar ():
     "y debe devolver exactamente [1,25,600] (1 raiz, 25 jugadas de X y 25 * 24 = 600)"
     "respuestas de 0 (el 24 sale de jugadas - 1 osea 25 - 1)"
 
-def minimax():
-    "Carlos"
-    # 1. Si es_terminal(e) -> retornar utilidad(e, jugador_max)
-        # 2. Si prof <= 0 -> retornar evaluar(e, jugador_max)
-        # 3. Obtener jugadas = ordenar_jugadas(jugadas_legales(e), ordenar)
-        # 4. Calcular valores = [buscar(aplicar(e, j), prof - 1) for j in jugadas]
-        # 5. Retornar max(valores) si e.turno == jugador_max else min(valores)
+def minimax(estado, profundidad=2, rng=None, ordenar=False, jugador_max="X"):
+    #Carlos
+    """Algoritmo Minimax con límite de profundidad y evaluación heurística."""
+    nodos = 0
 
-    # 6. En la raíz: verificar si es_terminal(estado) o profundidad <= 0
-    # 7. Recorrer las jugadas legales de la raíz, llamar a buscar(aplicar(estado, j), profundidad - 1)
-    #    y quedarse con la jugada de mayor valor si turno == "X" (o menor valor si turno == "O")
-    # 8. Retornar respuesta(jugada, valor, nodos)
-    "Poner tres 'X' seguidas en una fila con turno de 'O' y verificar"
-    "que minimax elige la casilla que bloquea la cuarta ficha"
+    def buscar(e, prof):
+        nonlocal nodos
+        nodos += 1
+        if es_terminal(e):
+            return utilidad(e, jugador_max)
+        if prof <= 0:
+            return evaluar(e, jugador_max)
+        jugadas = ordenar_jugadas(jugadas_legales(e), ordenar)
+        valores = [buscar(aplicar(e, j), prof - 1) for j in jugadas]
+        return max(valores) if e.turno == jugador_max else min(valores)
+
+    nodos += 1
+    if es_terminal(estado):
+        return respuesta(None, utilidad(estado, jugador_max), nodos)
+    if profundidad <= 0:
+        return respuesta(None, evaluar(estado, jugador_max), nodos)
+
+    jugadas = ordenar_jugadas(jugadas_legales(estado), ordenar)
+    es_max = estado.turno == jugador_max
+    mejor_jugada = None
+    mejor_valor = -math.inf if es_max else math.inf
+
+    for j in jugadas:
+        v = buscar(aplicar(estado, j), profundidad - 1)
+        if (es_max and v > mejor_valor) or (not es_max and v < mejor_valor):
+            mejor_valor = v
+            mejor_jugada = j
+
+    return respuesta(mejor_jugada, mejor_valor, nodos)
 
 def alfabeta():
     "Jesus"
@@ -110,6 +130,5 @@ def alfabeta():
     "< res_mm['nodos']"
 
 AGENTES = {
-    'Aqui adentro van los agentes chicos para despues poderlos llamar con este'
-    'diccionario'
+    "minimax": minimax,
 }
