@@ -61,19 +61,36 @@ def aleatorio ():
     "Para ver si esta bien el codigo prueba con un valor fijo, tipo si llamas a "
     "Random define el valor tipo random.Random(101) por ejemplo, deberia dar el mismo valor"
 
-def explorar ():
-    "Angel"
-    # 1. Crear una lista por_nivel = [0] * (limite + 1)
-    # 2. Crear una función interna dls(e, nivel):
-    #    - Sumar 1 a por_nivel[nivel]
-    #    - Si nivel < limite y not es_terminal(e):
-    #         recorrer cada j en jugadas_legales(e) y llamar dls(aplicar(e, j), nivel + 1)
-    # 3. Llamar dls(estado, 0)
-    # 4. Retornar por_nivel
+# def explorar ():
+#     "Angel"
+#     # 1. Crear una lista por_nivel = [0] * (limite + 1)
+#     # 2. Crear una función interna dls(e, nivel):
+#     #    - Sumar 1 a por_nivel[nivel]
+#     #    - Si nivel < limite y not es_terminal(e):
+#     #         recorrer cada j en jugadas_legales(e) y llamar dls(aplicar(e, j), nivel + 1)
+#     # 3. Llamar dls(estado, 0)
+#     # 4. Retornar por_nivel
 
-    "Para probarlo ejecuta explorar(estado, 2 (por dar el ejemplo)) en un tablero vacio 5 x 5"
-    "y debe devolver exactamente [1,25,600] (1 raiz, 25 jugadas de X y 25 * 24 = 600)"
-    "respuestas de 0 (el 24 sale de jugadas - 1 osea 25 - 1)"
+#     "Para probarlo ejecuta explorar(estado, 2 (por dar el ejemplo)) en un tablero vacio 5 x 5"
+#     "y debe devolver exactamente [1,25,600] (1 raiz, 25 jugadas de X y 25 * 24 = 600)"
+#     "respuestas de 0 (el 24 sale de jugadas - 1 osea 25 - 1)"
+
+def explorar(estado, limite):
+    """Cuenta cuántos estados se visitan en cada nivel del árbol."""
+    if limite < 0:
+        raise ValueError("limite debe ser mayor o igual a 0")
+
+    por_nivel = [0] * (limite + 1)
+
+    def dls(e, nivel):
+        por_nivel[nivel] += 1
+
+        if nivel < limite and not es_terminal(e):
+            for jugada in jugadas_legales(e):
+                dls(aplicar(e, jugada), nivel + 1)
+
+    dls(estado, 0)
+    return por_nivel
 
 def minimax():
     "Carlos"
@@ -112,4 +129,5 @@ def alfabeta():
 AGENTES = {
     'Aqui adentro van los agentes chicos para despues poderlos llamar con este'
     'diccionario'
+    explorar(estado, 2)
 }
