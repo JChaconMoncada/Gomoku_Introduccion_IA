@@ -1,17 +1,23 @@
-# Gomoku 5×5 · Equipo 06 (Python + PyScript)
-## Reglas
-Tablero 5×5, inicia X, gana quien una 4 o más en fila, columna o diagonal. Empate si se llena sin ganador.
-## Ejecución
-1. `python -m http.server` en esta carpeta.
-2. Abrir http://localhost:8000 (necesita internet para cargar PyScript).
+# Gomoku 5×5 · Equipo 06
 
-Sin interfaz: `python experimentos.py` genera `comparacion.csv` y `partidas.csv`.
-Publicar: GitHub → Settings → Pages → rama main.
-## Archivos
-`motor.py` reglas · `agentes.py` modelos · `experimentos.py` mediciones · `app.py` interfaz · `posiciones.py` casos
-## Posiciones de prueba (esperado / observado)
-## Resultados
-## BFS/DFS/DLS frente a Minimax
-## Por qué BFS, UCS, Greedy y A* no modelan al adversario
-## Limitación encontrada y mejora
-## Conclusiones
+## Ejecución
+
+En esta carpeta ejecuta `python -m http.server 8080 --bind 127.0.0.1` y abre `http://127.0.0.1:8080`. Necesita internet para cargar PyScript.
+
+- `index.html`: juego y herramientas de exploración.
+- `dls.html`: recorrido DLS paso a paso.
+- `duelo.html`: partida entre métodos con métricas acumuladas en pantalla (no se guardan).
+
+## Pruebas y comparación
+
+Ejecuta `python -m unittest -v` para validar el código y `python experimentos.py --suite` para generar `resultados_comparacion.csv` con los ocho casos a profundidades 2 y 3.
+
+El duelo muestra estadísticas de la partida en curso, pero los métodos reciben tableros distintos en turnos distintos. No es una comparación controlada del mismo estado.
+
+## DLS y decisiones adversariales
+
+DLS recorre y cuenta nodos hasta un límite; no modela por sí solo las respuestas estratégicas del oponente. Minimax alterna MAX/MIN y Alpha-Beta conserva su resultado, pero poda ramas que ya no pueden cambiarlo. BFS, UCS, Greedy y A* no sustituyen ese razonamiento adversarial sin incorporar turnos y utilidad del rival.
+
+## Reglas y uso de IA
+
+Tablero 5×5; X inicia; gana quien conecte cuatro o más en fila, columna o diagonal. Todas las casillas vacías son legales. La IA generativa se usó como apoyo de desarrollo, no para escoger jugadas. Ver [Registro IA.md](./Registro%20IA.md).

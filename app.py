@@ -10,7 +10,7 @@ from pyscript import document, window, when
 from motor import *
 from agentes import explorar
 from posiciones import CASOS
-from experimentos import decidir, comparar, partidas, texto, a_csv
+from experimentos import MAX_VACIAS_COMPLETA, decidir, comparar, partidas, texto, a_csv
 
 estado = estado_inicial()
 rng = random.Random()
@@ -27,7 +27,17 @@ def profundidad():
     return math.inf if v == "completa" else int(v)
 
 
+def actualizar_completa():
+    agente = el("agente").value
+    disponible = agente == "aleatorio" or len(vacias(estado)) <= MAX_VACIAS_COMPLETA
+    completa = el("prof-completa")
+    completa.disabled = not disponible
+    if not disponible and el("prof").value == "completa":
+        el("prof").value = "2"
+
+
 def pintar(aviso=None):
+    actualizar_completa()
     g = ganador(estado)
     el("estado").textContent = aviso or (
         f"Gana {g}" if g else "Empate" if es_terminal(estado) else f"Turno de {estado.turno}")
@@ -112,6 +122,7 @@ def al_reiniciar(event):
 
 @when("change", "#agente")
 def al_cambiar_rival(event):
+    actualizar_completa()
     asyncio.ensure_future(turno_ia())
 
 
@@ -136,13 +147,13 @@ async def al_cargar_json(event):
 
 @when("click", "#comparar")
 async def al_comparar(event):
-    await correr(lambda: tabla(comparar([("actual", estado, "")], profundidad())))
+    caso_actual = [("actual", list(estado.tablero), "Posición actual", {})]
+    await correr(lambda: tabla(comparar(caso_actual, profundidad())))
 
 
 @when("click", "#casos")
 async def al_comparar_casos(event):
-    casos = [(n, desde_filas(f), esp) for n, f, esp in CASOS]
-    await correr(lambda: tabla(comparar(casos, profundidad())))
+    await correr(lambda: tabla(comparar(CASOS, profundidad())))
 
 
 def diez_partidas():
@@ -174,6 +185,6 @@ def al_descargar(event):
         enlace.click()
 
 
-for i, (nombre, _, _) in enumerate(CASOS):
+for i, (nombre, _, _, _) in enumerate(CASOS):
     el("caso").add(window.Option.new(nombre, str(i)))
 cargar()

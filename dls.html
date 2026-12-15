@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Explorador DLS · Gomoku 5×5</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+</head>
+<body>
+  <h1>Explorador DLS · Gomoku 5×5</h1>
+  <p><a href="index.html">Volver al juego</a></p>
+  <p id="estado-dls" aria-live="polite">Cargando Python…</p>
+  <main class="dls-layout">
+    <section class="dls-graph-panel">
+      <h2>Camino DFS actual</h2>
+      <p class="dls-legend">
+        <span><i class="dls-dot dls-current"></i>Nodo actual</span>
+        <span><i class="dls-dot dls-path"></i>Ruta actual</span>
+        <span><i class="dls-dot dls-visited"></i>Nodos visitados</span>
+      </p>
+      <div id="grafo-dls"></div>
+      <p id="estado-grafo" class="estado-grafo" aria-live="polite"></p>
+    </section>
+    <section class="dls-controls-panel">
+      <h2>Controles de exploración</h2>
+      <p id="limite-actual" class="limite-actual">Límite actual: 0</p>
+      <label>Límite máximo
+        <select id="limite-max">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+        </select>
+      </label>
+      <button id="iniciar-dls">Reiniciar al límite 0</button>
+      <button id="siguiente-limite">Subir al siguiente límite</button>
+      <button id="siguiente-nodo">Explorar siguiente nodo</button>
+      <button id="completar-limite">Completar este límite</button>
+      <p id="ayuda-controles" aria-live="polite"></p>
+      <h2>Exploración actual</h2>
+      <pre id="resumen-dls"></pre>
+    </section>
+    <section class="dls-board-panel">
+      <h2>Tablero del nodo activo</h2>
+      <div id="tablero-nodo" aria-label="Tablero del nodo activo"></div>
+    </section>
+  </main>
+  <p>
+    La exploración comienza en el tablero vacío de 5×5. “Subir al siguiente límite”
+    inicia el nuevo recorrido desde la raíz; luego “Explorar siguiente nodo” avanza un
+    paso. “Completar este límite” recorre el límite actual de una vez; el resumen y la
+    tabla muestran los nodos alcanzados. Si el árbol es más ancho que el panel, usa la
+    barra horizontal para recorrerlo; la tabla inferior muestra todos los conteos.
+  </p>
+  <div id="niveles-dls"></div>
+  <script type="py" src="dls_app.py?v=3" config="pyscript.toml"></script>
+</body>
+</html>

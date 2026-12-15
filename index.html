@@ -8,13 +8,15 @@
 <section>
  <label>Rival <select id="agente"><option value="humano">Humano (sin IA)</option><option value="aleatorio">Aleatorio</option><option value="minimax">Minimax</option><option value="alfabeta">Alfa-beta</option></select></label>
  <label>Tú juegas <select id="lado"><option>X</option><option>O</option></select></label>
- <label>Profundidad <select id="prof"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="completa">Completa</option></select></label>
+ <label>Profundidad <select id="prof"><option>1</option><option selected>2</option><option>3</option><option id="prof-completa" value="completa" disabled>Completa (≤10 vacías)</option></select></label>
  <label>Semilla <input id="semilla" type="number" value="2026"></label>
  <label>Caso <select id="caso"></select></label>
  <label>Cargar JSON <input id="json" type="file" accept=".json"></label>
  <h2>Última decisión</h2><pre id="metricas">Sin decisiones todavía.</pre>
 </section></main>
 <h2>Experimentos</h2>
+<p><a href="dls.html" target="_blank" rel="noopener">Abrir explorador DLS paso a paso</a></p>
+<p><a href="duelo.html" target="_blank" rel="noopener">Abrir duelo entre modelos de IA</a></p>
 <button id="comparar">Comparar posición actual</button>
 <button id="casos">Comparar todos los casos</button>
 <button id="partidas">10 partidas contra aleatorio</button>

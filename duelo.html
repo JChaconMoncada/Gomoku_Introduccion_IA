@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duelo entre IA · Gomoku 5×5</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+</head>
+<body>
+  <h1>Duelo entre IA · Gomoku 5×5</h1>
+  <p><a href="index.html">Volver al juego</a> · <a href="dls.html">Explorador DLS</a></p>
+  <p id="estado-duelo" aria-live="polite">Cargando Python…</p>
+  <main>
+    <section>
+      <div id="tablero-duelo"></div>
+      <button id="siguiente-jugada" disabled>Siguiente jugada</button>
+    </section>
+    <section>
+      <label>Modelo de X <select id="modelo-x"></select></label>
+      <label>Modelo de O <select id="modelo-o"></select></label>
+      <p>X inicia, como indican las reglas del proyecto.</p>
+      <p>Las estadísticas se actualizan por turno y solo viven en esta página; al reiniciar se borran. Como el tablero cambia entre turnos, son métricas de una partida, no una comparación de ambos métodos sobre la misma entrada.</p>
+      <label>Profundidad
+        <select id="profundidad-duelo">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option id="profundidad-completa-duelo" value="completa" disabled>Completa (≤10 vacías)</option>
+        </select>
+      </label>
+      <label>Semilla <input id="semilla-duelo" type="number" value="2026"></label>
+      <button id="reiniciar-duelo">Empezar / reiniciar</button>
+      <h2>Última jugada</h2>
+      <pre id="decision-duelo">Sin jugadas todavía.</pre>
+    </section>
+  </main>
+  <h2>Estadísticas acumuladas de esta partida</h2>
+  <div id="estadisticas-duelo" aria-live="polite"></div>
+  <h2>Historial de jugadas</h2>
+  <div id="historial-duelo"></div>
+  <script type="py" src="duelo_app.py" config="pyscript.toml"></script>
+</body>
+</html>

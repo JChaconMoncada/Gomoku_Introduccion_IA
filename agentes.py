@@ -61,19 +61,48 @@ def aleatorio ():
     "Para ver si esta bien el codigo prueba con un valor fijo, tipo si llamas a "
     "Random define el valor tipo random.Random(101) por ejemplo, deberia dar el mismo valor"
 
-def explorar ():
-    "Angel"
-    # 1. Crear una lista por_nivel = [0] * (limite + 1)
-    # 2. Crear una función interna dls(e, nivel):
-    #    - Sumar 1 a por_nivel[nivel]
-    #    - Si nivel < limite y not es_terminal(e):
-    #         recorrer cada j en jugadas_legales(e) y llamar dls(aplicar(e, j), nivel + 1)
-    # 3. Llamar dls(estado, 0)
-    # 4. Retornar por_nivel
+def explorar_pasos(estado, limite):
+    """Genera las visitas DLS en orden, junto con el camino y los conteos por nivel."""
+    if limite < 0:
+        raise ValueError("El límite de profundidad no puede ser negativo.")
 
-    "Para probarlo ejecuta explorar(estado, 2 (por dar el ejemplo)) en un tablero vacio 5 x 5"
-    "y debe devolver exactamente [1,25,600] (1 raiz, 25 jugadas de X y 25 * 24 = 600)"
-    "respuestas de 0 (el 24 sale de jugadas - 1 osea 25 - 1)"
+    por_nivel = [0] * (limite + 1)
+    siguiente_id = 0
+
+    def dls(e, nivel, padre, jugada, camino):
+        nonlocal siguiente_id
+        nodo_id = siguiente_id
+        siguiente_id += 1
+        por_nivel[nivel] += 1
+        legales = jugadas_legales(e)
+        opciones = legales if nivel < limite else []
+        etiqueta = "Inicio" if jugada is None else f"f{jugada[0] + 1} c{jugada[1] + 1}"
+        camino_actual = camino + (
+            (nodo_id, nivel, etiqueta, len(legales), len(opciones)),
+        )
+        yield {
+            "id": nodo_id,
+            "padre": padre,
+            "nivel": nivel,
+            "jugada": jugada,
+            "estado": e,
+            "por_nivel": tuple(por_nivel),
+            "camino": camino_actual,
+        }
+        if not opciones:
+            return
+        for siguiente in opciones:
+            yield from dls(aplicar(e, siguiente), nivel + 1, nodo_id, siguiente, camino_actual)
+
+    yield from dls(estado, 0, None, None, ())
+
+
+def explorar(estado, limite):
+    """Cuenta los nodos visitados por nivel mediante búsqueda en profundidad limitada."""
+    por_nivel = [0] * (limite + 1)
+    for visita in explorar_pasos(estado, limite):
+        por_nivel = list(visita["por_nivel"])
+    return por_nivel
 
 def minimax(estado, profundidad=2, rng=None, ordenar=False, jugador_max="X"):
     #Carlos
@@ -110,25 +139,69 @@ def minimax(estado, profundidad=2, rng=None, ordenar=False, jugador_max="X"):
 
     return respuesta(mejor_jugada, mejor_valor, nodos)
 
-def alfabeta():
+def alfabeta(estado, profundidad = 2, rng = None ,ordenar = False, jugador_max = "X"):
     "Jesus"
-    # 1. Si es_terminal(e) -> retornar utilidad(e, jugador_max)
-        # 2. Si prof <= 0 -> retornar evaluar(e, jugador_max)
-        # 3. es_max = (e.turno == jugador_max); mejor = -math.inf si es_max else math.inf
-        # 4. Recorrer con enumerate(jugadas):
-        #    - v = buscar(aplicar(e, j), prof - 1, alfa, beta)
-        #    - Si es_max: actualizar mejor y alfa = max(alfa, v)
-        #    - Si no es_max: actualizar mejor y beta = min(beta, v)
-        #    - Si alfa >= beta: si i < len(jugadas) - 1 sumar podas += 1, y hacer break
-        # 5. Retornar mejor
 
-    # 6. En la raíz: manejar terminal/prof <= 0 y recorrer jugadas pasando alfa y beta actualizados
-    # 7. Retornar respuesta(jugada, valor, nodos, podas)
-    "Correr minimax(e, 3) (de Abel) y alfabeta(e, 3) (tuyo) sobre el mismo tablero"
-    "y comprobar con assert que res_mm['jugada'] == res_ab['jugada']"
-    "y res_mm['valor'] == res_ab['valor'], mientras res_ab['nodos'] "
-    "< res_mm['nodos']"
+    nodos = 1
+    podas = 0
+
+    if es_terminal(estado):
+        return respuesta(None, utilidad(estado, jugador_max), nodos, podas)
+
+    if profundidad <= 0:
+        return respuesta(None, evaluar(estado, jugador_max), nodos, podas)
+
+    def buscar(e, prof, alfa, beta):
+        nonlocal nodos, podas
+        nodos += 1
+
+        if es_terminal(e):
+            return utilidad(e, jugador_max)
+
+        if prof <= 0:
+            return evaluar(e, jugador_max)
+
+        es_max = e.turno == jugador_max
+        mejor = -math.inf if es_max else math.inf
+        jugadas = ordenar_jugadas(jugadas_legales(e), ordenar)
+
+        for i,j in enumerate(jugadas):
+            v = buscar(aplicar(e, j), prof - 1, alfa, beta)
+
+            if es_max:
+                mejor = max(mejor, v)
+                alfa = max(alfa, mejor)
+            else:
+                mejor = min(mejor, v)
+                beta = min(beta, mejor)
+
+            if alfa >= beta:
+                if i < len(jugadas) - 1:
+                    podas += 1
+                    break
+        return mejor
+
+    jugadas = ordenar_jugadas(jugadas_legales(estado), ordenar)
+    es_max = estado.turno == jugador_max
+    mejor_jugada = None
+    mejor_valor = -math.inf if es_max else math.inf
+    alfa = -math.inf
+    beta = math.inf
+
+    for j in jugadas:
+        v = buscar(aplicar(estado, j), profundidad - 1, alfa, beta)
+
+        if (es_max and v > mejor_valor) or (not es_max and v < mejor_valor):
+            mejor_valor = v
+            mejor_jugada = j
+
+        if es_max:
+            alfa = max(alfa, mejor_valor)
+        else:
+            beta = min(beta, mejor_valor)
+
+    return respuesta(mejor_jugada, mejor_valor, nodos, podas)
 
 AGENTES = {
-    "minimax": minimax,
+    "minimax": minimax, "alfabeta": alfabeta,
 }

@@ -2,10 +2,44 @@
 body{font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px}
 h1,h2{color:var(--a)}
 main{display:flex;flex-wrap:wrap;gap:32px}
-#tablero{display:grid;grid-template-columns:repeat(5,clamp(48px,14vw,68px));grid-auto-rows:clamp(48px,14vw,68px);gap:4px;background:var(--a);padding:4px;margin-bottom:12px}
-#tablero button{font-size:2rem;font-weight:700;border:0;background:Canvas;color:CanvasText;cursor:pointer}
-#tablero button.O{color:#d97706}
+#tablero,#tablero-duelo,#tablero-nodo{display:grid;grid-template-columns:repeat(5,clamp(48px,14vw,68px));grid-auto-rows:clamp(48px,14vw,68px);gap:4px;background:var(--a);padding:4px;margin-bottom:12px}
+#tablero button,#tablero-duelo button,#tablero-nodo button{font-size:2rem;font-weight:700;border:0;background:Canvas;color:CanvasText;cursor:pointer}
+#tablero button.O,#tablero-duelo button.O,#tablero-nodo button.O{color:#d97706}
+#tablero-duelo button,#tablero-nodo button{cursor:default}
+#tablero-nodo button:disabled{opacity:1}
+#tablero-nodo{width:max-content;grid-template-columns:repeat(5,clamp(32px,8vw,38px));grid-auto-rows:clamp(32px,8vw,38px);gap:3px;padding:3px;border-radius:8px;box-shadow:0 3px 12px #0003}
+#tablero-nodo button{font-size:1.45rem;border-radius:3px}
 label{display:flex;justify-content:space-between;gap:12px;margin:6px 0}
 button{padding:6px 10px}
 #salida{overflow-x:auto}
+#niveles-dls{overflow-x:auto}
+tr.actual{background:var(--a);color:white;font-weight:700}
+#grafo-dls{max-width:100%;min-height:240px;overflow-x:auto;border:1px solid #8886;border-radius:10px;background:Canvas;box-shadow:0 3px 12px #0002;margin-bottom:12px}
+#grafo-dls svg{display:block;max-width:none}
+.arista-dls{stroke:var(--a);stroke-width:1.5}
+.arista-dls.camino{stroke:#d97706;stroke-width:2.5}
+.nodo-dls circle{fill:Canvas;stroke:var(--a);stroke-width:1.5}
+.nodo-dls.visitado circle{fill:#14666b}
+.nodo-dls.camino circle{fill:#14666b;stroke:#f59e0b;stroke-width:2}
+.nodo-dls.actual circle{fill:#d97706;stroke:#92400e}
+.nodo-dls text{fill:CanvasText;font-size:9px;text-anchor:middle}
+.nodo-dls .id-dls{fill:white;font-weight:700}
+.nivel-dls{fill:CanvasText;font-size:13px;font-weight:700;text-anchor:start}
+.nivel-dls tspan{font-size:10px;font-weight:400}
+.estado-grafo{font-size:.9rem;color:CanvasText}
+.dls-layout{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"graph graph" "controls board";gap:20px;align-items:start}
+.dls-graph-panel{grid-area:graph;min-width:0}
+.dls-graph-panel h2{font-size:1.6rem;margin-bottom:8px}
+.dls-controls-panel{grid-area:controls}
+.limite-actual{font-weight:700;color:var(--a);margin:8px 0}
+.dls-board-panel{grid-area:board;padding:12px;border:1px solid #8886;border-radius:10px;background:Canvas;box-shadow:0 3px 12px #0002}
+.dls-board-panel h2{font-size:1.1rem;margin-top:0}
+.dls-legend{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px;font-size:.9rem}
+.dls-legend span{display:inline-flex;align-items:center;gap:5px}
+.dls-dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dls-current{background:#d97706}
+.dls-path{background:#14666b;border:2px solid #f59e0b}
+.dls-visited{background:#14666b}
+@media(max-width:640px){.dls-layout{grid-template-columns:1fr;grid-template-areas:"graph" "controls" "board"}.dls-board-panel{justify-self:start}}
 td,th{border:1px solid #8886;padding:4px 8px}table{border-collapse:collapse;margin-top:12px}
+#estadisticas-duelo{max-width:100%;overflow-x:auto}
