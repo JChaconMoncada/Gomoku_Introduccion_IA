@@ -50,16 +50,32 @@ def ordenar_jugadas(jugadas, ordenar=False):
 def respuesta(jugada=None, valor=None, nodos=0, podas=0):
     return {"jugada": jugada, "valor": valor, "nodos": nodos, "podas": podas}
 
-def aleatorio ():
-    "Abel"
-    # 1. Si el estado ya es terminal, devolver respuesta(None, utilidad(estado, "X"), 1, 0)
-    # 2. Definir generador = rng if rng is not None else random
-    # 3. Obtener las jugadas legales del estado con jugadas_legales(estado)
-    # 4. Elegir una jugada con generador.choice(jugadas) (o None si no hay jugadas)
-    # 5. Devolver respuesta(jugada_elegida, 0, 1, 0)
+def aleatorio(estado, profundidad=0, rng=None):
+    """Agente aleatorio (Abel).
 
-    "Para ver si esta bien el codigo prueba con un valor fijo, tipo si llamas a "
-    "Random define el valor tipo random.Random(101) por ejemplo, deberia dar el mismo valor"
+    Elige una jugada legal al azar sin evaluar el tablero ni usar la profundidad.
+    - Si recibe un generador `rng` (p. ej. random.Random(101)), la eleccion es
+      reproducible: con la misma semilla sale siempre la misma jugada.
+    - Si `rng` es None, usa el modulo `random` normal.
+    - `profundidad` se acepta por compatibilidad con los demas agentes, pero
+      no se usa.
+    """
+    # 1. Si la partida ya termino (alguien gano o tablero lleno) no hay jugada:
+    #    se devuelve la utilidad real del estado.
+    if es_terminal(estado):
+        return respuesta(None, utilidad(estado, "X"), 1, 0)
+
+    # 2. Generador: el que nos pasen (pruebas reproducibles) o el random global.
+    generador = rng if rng is not None else random
+
+    # 3. Jugadas legales = todas las casillas vacias mientras no haya ganador.
+    jugadas = jugadas_legales(estado)
+
+    # 4. Elegir una casilla al azar; si no hay jugadas, devolver None.
+    jugada_elegida = generador.choice(jugadas) if jugadas else None
+
+    # 5. Un agente aleatorio no calcula utilidad (valor 0), explora 1 nodo y no poda.
+    return respuesta(jugada_elegida, 0, 1, 0)
 
 def explorar ():
     "Angel"
@@ -110,6 +126,5 @@ def alfabeta():
     "< res_mm['nodos']"
 
 AGENTES = {
-    'Aqui adentro van los agentes chicos para despues poderlos llamar con este'
-    'diccionario'
+    "aleatorio": aleatorio,
 }
