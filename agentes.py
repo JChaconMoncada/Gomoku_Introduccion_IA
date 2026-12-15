@@ -50,58 +50,30 @@ def ordenar_jugadas(jugadas, ordenar=False):
 def respuesta(jugada=None, valor=None, nodos=0, podas=0):
     return {"jugada": jugada, "valor": valor, "nodos": nodos, "podas": podas}
 
-def aleatorio ():
-    "Abel"
-    # 1. Si el estado ya es terminal, devolver respuesta(None, utilidad(estado, "X"), 1, 0)
-    # 2. Definir generador = rng if rng is not None else random
-    # 3. Obtener las jugadas legales del estado con jugadas_legales(estado)
-    # 4. Elegir una jugada con generador.choice(jugadas) (o None si no hay jugadas)
-    # 5. Devolver respuesta(jugada_elegida, 0, 1, 0)
+def aleatorio(estado, profundidad=0, rng=None):
+    """Elige una jugada legal al azar; acepta rng para hacer reproducibles las pruebas."""
+    if es_terminal(estado):
+        return respuesta(None, utilidad(estado, "X"), 1, 0)
 
-    "Para ver si esta bien el codigo prueba con un valor fijo, tipo si llamas a "
-    "Random define el valor tipo random.Random(101) por ejemplo, deberia dar el mismo valor"
+    generador = rng if rng is not None else random
+    jugadas = jugadas_legales(estado)
+    jugada = generador.choice(jugadas) if jugadas else None
+    return respuesta(jugada, 0, 1, 0)
 
-def explorar_pasos(estado, limite):
-    """Genera las visitas DLS en orden, junto con el camino y los conteos por nivel."""
+def explorar(estado, limite):
+    """Implementación DLS de Ángel: cuenta los estados visitados por nivel."""
     if limite < 0:
         raise ValueError("El límite de profundidad no puede ser negativo.")
 
     por_nivel = [0] * (limite + 1)
-    siguiente_id = 0
 
-    def dls(e, nivel, padre, jugada, camino):
-        nonlocal siguiente_id
-        nodo_id = siguiente_id
-        siguiente_id += 1
+    def dls(e, nivel):
         por_nivel[nivel] += 1
-        legales = jugadas_legales(e)
-        opciones = legales if nivel < limite else []
-        etiqueta = "Inicio" if jugada is None else f"f{jugada[0] + 1} c{jugada[1] + 1}"
-        camino_actual = camino + (
-            (nodo_id, nivel, etiqueta, len(legales), len(opciones)),
-        )
-        yield {
-            "id": nodo_id,
-            "padre": padre,
-            "nivel": nivel,
-            "jugada": jugada,
-            "estado": e,
-            "por_nivel": tuple(por_nivel),
-            "camino": camino_actual,
-        }
-        if not opciones:
-            return
-        for siguiente in opciones:
-            yield from dls(aplicar(e, siguiente), nivel + 1, nodo_id, siguiente, camino_actual)
+        if nivel < limite and not es_terminal(e):
+            for jugada in jugadas_legales(e):
+                dls(aplicar(e, jugada), nivel + 1)
 
-    yield from dls(estado, 0, None, None, ())
-
-
-def explorar(estado, limite):
-    """Cuenta los nodos visitados por nivel mediante búsqueda en profundidad limitada."""
-    por_nivel = [0] * (limite + 1)
-    for visita in explorar_pasos(estado, limite):
-        por_nivel = list(visita["por_nivel"])
+    dls(estado, 0)
     return por_nivel
 
 def minimax(estado, profundidad=2, rng=None, ordenar=False, jugador_max="X"):
@@ -203,5 +175,7 @@ def alfabeta(estado, profundidad = 2, rng = None ,ordenar = False, jugador_max =
     return respuesta(mejor_jugada, mejor_valor, nodos, podas)
 
 AGENTES = {
-    "minimax": minimax, "alfabeta": alfabeta,
+    "aleatorio": aleatorio,
+    "minimax": minimax,
+    "alfabeta": alfabeta,
 }

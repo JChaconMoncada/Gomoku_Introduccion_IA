@@ -172,8 +172,22 @@ async def al_jugar_partidas(event):
 
 @when("click", "#explorar")
 async def al_explorar(event):
-    await correr(lambda: tabla([{"nivel": i, "nodos": n} for i, n in
-                                enumerate(explorar(estado, min(profundidad(), 3)))]))
+    try:
+        limite = int(el("limite-dls").value)
+    except (TypeError, ValueError):
+        el("salida").innerHTML = "<p>Ingresa un límite DLS válido entre 0 y 3.</p>"
+        return
+    if limite < 0 or limite > 3:
+        el("salida").innerHTML = "<p>El límite DLS debe estar entre 0 y 3.</p>"
+        return
+
+    conteos = explorar(estado, limite)
+    acumulado = 0
+    filas = []
+    for nivel, nodos in enumerate(conteos):
+        acumulado += nodos
+        filas.append({"nivel": nivel, "nodos": nodos, "acumulado": acumulado})
+    await correr(lambda: tabla(filas))
 
 
 @when("click", "#csv")
