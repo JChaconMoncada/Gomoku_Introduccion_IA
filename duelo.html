@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Duelo entre IA · Gomoku 5×5</title>
   <link rel="stylesheet" href="estilos.css">
-  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
-  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
 </head>
 <body>
   <h1>Duelo entre IA · Gomoku 5×5</h1>
   <p><a href="index.html">Volver al juego</a></p>
-  <p id="estado-duelo" aria-live="polite">Cargando Python…</p>
+  <p id="estado-duelo" aria-live="polite">Cargando juego…</p>
   <main>
     <section>
       <div id="tablero-duelo"></div>
@@ -40,6 +38,6 @@
   <div id="estadisticas-duelo" aria-live="polite"></div>
   <h2>Historial de jugadas</h2>
   <div id="historial-duelo"></div>
-  <script type="py" src="duelo_app.py" config="pyscript.toml"></script>
+  <script type="module" src="duelo_app.js"></script>
 </body>
 </html>

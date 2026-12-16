@@ -2,20 +2,25 @@
 
 ## Ejecución
 
-En esta carpeta ejecuta `python -m http.server 8080 --bind 127.0.0.1` y abre `http://127.0.0.1:8080`. Necesita internet para cargar PyScript.
+El proyecto está implementado en JavaScript y no usa librerías ni servicios externos.
 
-- `index.html`: juego y herramientas de exploración, incluido el conteo DLS con límite configurable.
-- `duelo.html`: partida entre métodos con métricas acumuladas en pantalla (no se guardan).
+1. Instala Node.js 18 o una versión más reciente si aún no está instalado.
+2. Abre una terminal en esta carpeta y ejecuta `npm start`.
+3. Abre `http://127.0.0.1:8080` en el navegador.
+
+El servidor solo publica archivos en tu equipo. No instala dependencias ni requiere internet al jugar. Para detenerlo, pulsa `Ctrl+C` en la terminal.
+
+- `index.html`: juego y herramientas de experimentación.
+- `duelo.html`: partida entre modelos con métricas locales.
+- `motor.js`, `agentes.js`, `experimentos.js` y `posiciones.js`: reglas, agentes, experimentos y casos.
 
 ## Pruebas y comparación
 
-Ejecuta `python -m unittest -v` para validar el código y `python experimentos.py --suite` para generar `resultados_comparacion.csv` con los ocho casos a profundidades 2 y 3.
+Con Node.js instalado, ejecuta `npm test` para verificar el motor, los agentes y los ocho casos. La interfaz permite comparar métodos y descargar resultados como CSV.
+
+El juego incluye Minimax, Alpha-Beta, agente aleatorio y exploración DLS. DLS cuenta estados por nivel; no selecciona jugadas ni modela por sí solo las respuestas estratégicas del oponente. Minimax alterna MAX/MIN y Alpha-Beta conserva su resultado podando ramas que ya no pueden cambiarlo.
 
 El duelo muestra estadísticas de la partida en curso, pero los métodos reciben tableros distintos en turnos distintos. No es una comparación controlada del mismo estado.
-
-## DLS y decisiones adversariales
-
-DLS cuenta los estados alcanzados por nivel desde la posición actual hasta el límite seleccionado en la interfaz; no elige jugadas ni modela por sí solo las respuestas estratégicas del oponente. Minimax alterna MAX/MIN y Alpha-Beta conserva su resultado, pero poda ramas que ya no pueden cambiarlo. BFS, UCS, Greedy y A* no sustituyen ese razonamiento adversarial sin incorporar turnos y utilidad del rival.
 
 ## Reglas y uso de IA
 

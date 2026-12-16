@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gomoku 5×5 · Equipo 06</title><link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css"><script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script></head><body>
+<title>Gomoku 5×5 · Equipo 06</title><link rel="stylesheet" href="estilos.css"></head><body>
 <h1>Gomoku 5×5, cuatro en línea</h1>
-<p id="estado" aria-live="polite">Cargando Python…</p>
+<p id="estado" aria-live="polite">Cargando juego…</p>
 <main>
 <section><div id="tablero"></div><button id="reiniciar">Reiniciar</button></section>
 <section>
@@ -11,7 +11,6 @@
  <label>Profundidad <select id="prof"><option>1</option><option selected>2</option><option>3</option><option id="prof-completa" value="completa" disabled>Completa (≤10 vacías)</option></select></label>
  <label>Semilla <input id="semilla" type="number" value="2026"></label>
  <label>Caso <select id="caso"></select></label>
- <label>Cargar JSON <input id="json" type="file" accept=".json"></label>
  <h2>Última decisión</h2><pre id="metricas">Sin decisiones todavía.</pre>
 </section></main>
 <section class="experimentos">
@@ -32,5 +31,5 @@
 <p class="ayuda">Elige un límite de 0 a 3. DLS cuenta los estados visitados en cada nivel desde la posición actual; en el tablero vacío, hasta el nivel 2 da 1, 25 y 600 estados.</p>
 <div id="salida"></div>
 </section>
-<script type="py" src="app.py" config="pyscript.toml"></script>
+<script type="module" src="app.js"></script>
 </body></html>
